@@ -1,7 +1,7 @@
 export const teamMembers = [
     {
         name: "Sebastián Garrido",
-        image: "/SebastianGarrido.jpeg",
+        image: "/SebastianGarrido.webp",
         specialties: [
             "Derecho Penal",
             "Asesorías",
@@ -12,7 +12,7 @@ export const teamMembers = [
     },
     {
         name: "Cristian González",
-        image: "/CristianGonzales.jpeg",
+        image: "/CristianGonzales.webp",
         specialties: [
             "Derecho Público",
             "Derecho Laboral",
@@ -24,7 +24,7 @@ export const teamMembers = [
     },
     {
         name: "Nicolás Melo",
-        image: "/NicolasMelo.jpeg",
+        image: "/NicolasMelo.webp",
         specialties: [
             "Derecho Civil",
             "Derecho Penal",
@@ -41,7 +41,7 @@ export const teamMembers = [
     },
     {
         name: "Hernán Osorio",
-        image: "/HernanOsorio.jpeg",
+        image: "/HernanOsorio.webp",
         specialties: [
             "Derecho Corporativo",
             "Derecho Civil",

@@ -1,84 +1,44 @@
-import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa6';
-import { FaScaleUnbalancedFlip } from 'react-icons/fa6';
+import { FaInstagram, FaWhatsapp, FaScaleUnbalancedFlip } from 'react-icons/fa6';
+import { CONTACT, whatsappUrl } from '../config';
 
-const Footer = () => {
-    return (
-        <footer className="bg-primary pt-20 pb-10 border-t border-white/5 text-text-muted">
-            <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+const links = [
+    { name: 'Inicio', href: '#hero' },
+    { name: 'Áreas de práctica', href: '#services' },
+    { name: 'Equipo', href: '#team' },
+    { name: 'Contacto', href: '#contact' },
+];
 
-                    {/* Brand */}
-                    <div>
-                        <div className="flex items-center gap-2 mb-6 text-light">
-                            <div className="text-accent text-2xl">
-                                <FaScaleUnbalancedFlip />
-                            </div>
-                            <span className="font-serif text-xl font-bold tracking-wide">
-                                SOLUCIONES <span className="text-accent">JURÍDICAS</span>
-                            </span>
-                        </div>
-                        <p className="text-sm leading-relaxed mb-6">
-                            Comprometidos con la excelencia legal y la defensa de sus derechos.
-                            Un equipo multidisciplinario a su servicio.
-                        </p>
-                        <div className="flex gap-4">
-                            <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-accent hover:text-primary transition-colors">
-                                <FaFacebook />
-                            </a>
-                            <a href="https://www.instagram.com/solucionesjuridicascl/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-accent hover:text-primary transition-colors">
-                                <FaInstagram />
-                            </a>
-                            <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-accent hover:text-primary transition-colors">
-                                <FaLinkedin />
-                            </a>
-                        </div>
+const Footer = () => (
+    <footer className="bg-primary pt-16 pb-10 border-t border-white/5 text-slate-400">
+        <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div className="flex items-center gap-2 mb-4 text-light">
+                        <FaScaleUnbalancedFlip className="text-accent text-2xl" aria-hidden="true" />
+                        <span className="font-serif text-xl font-bold tracking-wide">SOLUCIONES <span className="text-accent">JURÍDICAS</span></span>
                     </div>
-
-                    {/* Links */}
-                    <div>
-                        <h4 className="text-light font-bold mb-6">Enlaces Rápidos</h4>
-                        <ul className="space-y-3 text-sm">
-                            <li><a href="#hero" className="hover:text-accent transition-colors">Inicio</a></li>
-                            <li><a href="#services" className="hover:text-accent transition-colors">Áreas de Práctica</a></li>
-                            <li><a href="#team" className="hover:text-accent transition-colors">Nuestro Equipo</a></li>
-                            <li><a href="#contact" className="hover:text-accent transition-colors">Contacto</a></li>
-                        </ul>
-                    </div>
-
-                    {/* Legal */}
-                    <div>
-                        <h4 className="text-light font-bold mb-6">Legal</h4>
-                        <ul className="space-y-3 text-sm">
-                            <li><a href="#" className="hover:text-accent transition-colors">Política de Privacidad</a></li>
-                            <li><a href="#" className="hover:text-accent transition-colors">Términos de Uso</a></li>
-                            <li><a href="#" className="hover:text-accent transition-colors">Aviso Legal</a></li>
-                        </ul>
-                    </div>
-
-                    {/* Newsletter */}
-                    <div>
-                        <h4 className="text-light font-bold mb-6">Boletín Informativo</h4>
-                        <p className="text-sm mb-4">Suscríbete para recibir noticias legales relevantes.</p>
-                        <form className="flex">
-                            <input
-                                type="email"
-                                placeholder="Tu email"
-                                className="bg-white/5 border border-white/10 rounded-l-md px-4 py-2 w-full focus:outline-none focus:border-accent text-light text-sm"
-                            />
-                            <button className="bg-accent text-primary px-4 py-2 rounded-r-md font-bold hover:bg-accent-hover transition-colors">
-                                OK
-                            </button>
-                        </form>
-                    </div>
-
+                    <p className="text-sm leading-relaxed max-w-xs">Asesoría legal integral en Santiago. Un equipo multidisciplinario a tu servicio.</p>
                 </div>
-
-                <div className="border-t border-white/5 pt-8 text-center text-xs">
-                    <p>&copy; {new Date().getFullYear()} Soluciones Jurídicas. Todos los derechos reservados. | Creado por LMMG</p>
+                <nav aria-label="Pie de página">
+                    <h2 className="text-light font-bold mb-4 font-sans text-base">Secciones</h2>
+                    <ul className="space-y-2 text-sm">
+                        {links.map((l) => <li key={l.href}><a href={l.href} className="hover:text-accent transition-colors">{l.name}</a></li>)}
+                    </ul>
+                </nav>
+                <div>
+                    <h2 className="text-light font-bold mb-4 font-sans text-base">Contacto</h2>
+                    <ul className="space-y-2 text-sm">
+                        <li><a href={`mailto:${CONTACT.email}`} className="hover:text-accent transition-colors">{CONTACT.email}</a></li>
+                        <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent transition-colors"><FaWhatsapp aria-hidden="true" /> {CONTACT.phoneDisplay}</a></li>
+                        <li><a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent transition-colors"><FaInstagram aria-hidden="true" /> @solucionesjuridicascl</a></li>
+                    </ul>
                 </div>
             </div>
-        </footer>
-    );
-};
+            <p className="border-t border-white/5 pt-8 text-center text-xs">
+                © {new Date().getFullYear()} Soluciones Jurídicas. Todos los derechos reservados. · Sitio por LMMG
+            </p>
+        </div>
+    </footer>
+);
 
 export default Footer;

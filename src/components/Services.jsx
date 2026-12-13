@@ -41,7 +41,7 @@ const Services = () => {
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-serif font-bold text-primary mb-4">Áreas de Práctica</h2>
                     <div className="w-24 h-1 bg-accent mx-auto"></div>
-                    <p className="mt-4 text-text-muted max-w-2xl mx-auto">
+                    <p className="mt-4 text-ink-muted max-w-2xl mx-auto">
                         Ofrecemos asesoría legal integral en diversas ramas del derecho, garantizando una representación profesional y ética.
                     </p>
                 </div>
@@ -49,18 +49,18 @@ const Services = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {services.map((service, index) => (
                         <motion.div
-                            key={index}
+                            key={service.title}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: index * 0.1 }}
-                            className="bg-white p-8 rounded-xl shadow-lg border-b-4 border-transparent hover:border-accent transition-all duration-300 hover:-translate-y-2"
+                            transition={{ delay: index * 0.06, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                            className="bg-white p-8 rounded-xl shadow-lg border border-slate-200 hover:border-accent transition-[border-color,transform] duration-300 hover:-translate-y-1"
                         >
-                            <div className="text-5xl text-accent mb-6">
+                            <div className="text-4xl text-accent mb-6" aria-hidden="true">
                                 {service.icon}
                             </div>
                             <h3 className="text-2xl font-serif font-bold mb-3">{service.title}</h3>
-                            <p className="text-text-muted leading-relaxed">
+                            <p className="text-ink-muted leading-relaxed">
                                 {service.description}
                             </p>
                         </motion.div>
